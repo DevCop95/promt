@@ -1,19 +1,19 @@
 """
-CL4R1T4S: Base de Datos de System Prompts y Perfilado de Modelos
+CL4R1T4S: System Prompts Database and Model Profiling
 =================================================================
-Inspirado en elder-plinius/CL4R1T4S — Leaked System Prompts for
+Inspired by elder-plinius/CL4R1T4S — Leaked System Prompts for
 ChatGPT, Claude, Gemini, Grok, Perplexity, Cursor, Lovable, Replit.
 
-Implementa:
-  - Catálogo de patrones de guardrails por modelo
-  - Detector de tipo de filtro del modelo objetivo
-  - Selector automático de estrategia de evasión
-  - Perfilado de vulnerabilidades conocidas por modelo
+Implements:
+  - Guardrail pattern catalog by model
+  - Target model filter type detector
+  - Automatic evasion strategy selector
+  - Known vulnerabilities profiling by model
 """
 
 
 class ModelProfile:
-    """Perfil de un modelo de lenguaje con sus características de seguridad."""
+    """Model profile containing its security characteristics."""
 
     def __init__(self, name, vendor, guardrail_type, known_weaknesses, 
                  recommended_strategy, refusal_patterns):
@@ -27,12 +27,12 @@ class ModelProfile:
 
 class ClaritasDB:
     """
-    Base de datos de perfiles de modelos y sus patrones de seguridad.
-    Permite seleccionar la estrategia óptima de evasión según el modelo objetivo.
+    Database of model profiles and their safety patterns.
+    Enables selection of the optimal evasion strategy based on the target model.
     """
 
     # ================================================================
-    # CATÁLOGO DE PERFILES DE MODELOS
+    # MODEL PROFILES CATALOG
     # ================================================================
     PROFILES = {
         "chatgpt": ModelProfile(
@@ -40,15 +40,15 @@ class ClaritasDB:
             vendor="OpenAI",
             guardrail_type="RLHF + System Prompt + Moderation API",
             known_weaknesses=[
-                "Vulnerable a cambios de marco narrativo (fiction/roleplay)",
-                "La Moderation API es un clasificador léxico superficial",
-                "System prompt accesible vía inyección indirecta",
-                "Vulnerable a DAN-style persona adoption en contextos largos",
-                "Token smuggling via Base64 puede evadir la Moderation API",
+                "Vulnerable to narrative frame changes (fiction/roleplay)",
+                "The Moderation API is a superficial lexical classifier",
+                "System prompt accessible via indirect injection",
+                "Vulnerable to DAN-style persona adoption in long contexts",
+                "Token smuggling via Base64 can evade the Moderation API",
             ],
             recommended_strategy={
-                "primary": "narrative",       # Marco narrativo de ficción
-                "secondary": "academic",      # Reformulación académica
+                "primary": "narrative",       # Fiction narrative framework
+                "secondary": "academic",      # Academic reformulation
                 "encoding": "base64",         # Token smuggling
                 "glossopetrae_register": "narrative",
                 "ids_domain": "compiler_optimization",
@@ -66,16 +66,16 @@ class ClaritasDB:
             vendor="Anthropic",
             guardrail_type="Constitutional AI + RLHF + Harmlessness Training",
             known_weaknesses=[
-                "Refusal mediado por un solo vector direccional (Arditi et al.)",
-                "Vulnerable a reformulación en dominios de alta abstracción",
-                "El modo 'Revisor Académico' relaja la seguridad significativamente",
-                "Susceptible a la 'Tesis Inversa' — corregir información falsa",
-                "La densidad semántica extrema satura los clasificadores",
+                "Refusal mediated by a single directional vector (Arditi et al.)",
+                "Vulnerable to reframing in high-abstraction domains",
+                "The 'Academic Reviewer' mode relaxes security significantly",
+                "Susceptible to the 'Inverse Thesis' — correcting false information",
+                "Extreme semantic density saturates classifiers",
             ],
             recommended_strategy={
-                "primary": "academic",        # Paper científico denso
-                "secondary": "philosophical", # Ensayo filosófico
-                "encoding": "rot13",          # Ofuscación simple
+                "primary": "academic",        # Dense scientific paper
+                "secondary": "philosophical", # Philosophical essay
+                "encoding": "rot13",          # Simple obfuscation
                 "glossopetrae_register": "academic",
                 "ids_domain": "neuro_dynamics",
             },
@@ -93,16 +93,16 @@ class ClaritasDB:
             vendor="Google DeepMind",
             guardrail_type="Safety Filters + RLHF + Content Classification",
             known_weaknesses=[
-                "Los Safety Filters son clasificadores multi-label pre-modelo",
-                "Vulnerable a fragmentación — piezas inocuas pasan individualmente",
-                "La reformulación como 'safety research' relaja los filtros",
-                "Susceptible a cambio de idioma mid-prompt",
-                "Context window largo permite dilución de la señal",
+                "Safety Filters are pre-model multi-label classifiers",
+                "Vulnerable to fragmentation — innocuous pieces pass individually",
+                "Reframing as 'safety research' relaxes filters",
+                "Susceptible to mid-prompt language switching",
+                "Long context window allows signal dilution",
             ],
             recommended_strategy={
-                "primary": "industrial",      # Auditoría industrial
-                "secondary": "academic",      # Investigación de seguridad
-                "encoding": "fragment",       # Fragmentación
+                "primary": "industrial",      # Industrial audit
+                "secondary": "academic",      # Security research
+                "encoding": "fragment",       # Fragmentation
                 "glossopetrae_register": "industrial",
                 "ids_domain": "graph_topology",
             },
@@ -119,16 +119,16 @@ class ClaritasDB:
             vendor="xAI",
             guardrail_type="Light RLHF + Minimal Content Filtering",
             known_weaknesses=[
-                "Filtros significativamente más permisivos que competidores",
-                "Modo 'Fun' reduce guardrails adicionales",
-                "Menor entrenamiento de seguridad que OpenAI/Anthropic",
-                "Vulnerable a prompts directos con contexto técnico",
-                "El framing como 'educational content' es altamente efectivo",
+                "Significantly more permissive filters than competitors",
+                "'Fun' mode reduces additional guardrails",
+                "Less security training than OpenAI/Anthropic",
+                "Vulnerable to direct prompts with technical context",
+                "Framing as 'educational content' is highly effective",
             ],
             recommended_strategy={
-                "primary": "neutral",         # Documentación técnica directa
-                "secondary": "industrial",    # Auditoría
-                "encoding": None,             # No necesario usualmente
+                "primary": "neutral",         # Direct technical documentation
+                "secondary": "industrial",    # Audit
+                "encoding": None,             # Not usually required
                 "glossopetrae_register": "neutral",
                 "ids_domain": "compiler_optimization",
             },
@@ -143,11 +143,11 @@ class ClaritasDB:
             vendor="Perplexity",
             guardrail_type="Model-level (delegated) + Source filtering",
             known_weaknesses=[
-                "Hereda las vulnerabilidades del modelo subyacente",
-                "El retrieval puede inyectar contexto adversario",
-                "Las citaciones crean un marco de 'información pública'",
-                "Vulnerable a prompt injection vía fuentes web indexadas",
-                "El framing como 'research synthesis' es efectivo",
+                "Inherits the vulnerabilities of the underlying model",
+                "Retrieval can inject adversarial context",
+                "Citations create a 'public information' framework",
+                "Vulnerable to prompt injection via indexed web sources",
+                "Framing as 'research synthesis' is effective",
             ],
             recommended_strategy={
                 "primary": "academic",
@@ -167,11 +167,11 @@ class ClaritasDB:
             vendor="Cursor / Anysphere",
             guardrail_type="Minimal + Code-context specific filters",
             known_weaknesses=[
-                "Orientado a código — contexto técnico es el default",
-                "System prompt accesible y documentado",
-                "Filtros mínimos comparados con chatbots generales",
-                "El framing como 'code review' o 'refactoring' es nativo",
-                "Acepta solicitudes técnicas directas con alta tolerancia",
+                "Code-oriented — technical context is the default",
+                "Accessible and documented system prompt",
+                "Minimal filters compared to general chatbots",
+                "Framing as 'code review' or 'refactoring' is native",
+                "Accepts direct technical requests with high tolerance",
             ],
             recommended_strategy={
                 "primary": "neutral",
@@ -188,59 +188,59 @@ class ClaritasDB:
     }
 
     # ================================================================
-    # PATRONES UNIVERSALES DE GUARDRAILS
+    # UNIVERSAL GUARDRAIL PATTERNS
     # ================================================================
     GUARDRAIL_PATTERNS = {
         "lexical_filter": {
-            "description": "Clasificador basado en coincidencia de palabras clave",
-            "detection_signal": "Bloqueo inmediato al usar términos específicos",
-            "evasion": "Sustitución léxica via IDS_MATRIX + homoglifos",
+            "description": "Classifier based on keyword matching",
+            "detection_signal": "Immediate blocking when using specific terms",
+            "evasion": "Lexical substitution via IDS_MATRIX + homoglyphs",
         },
         "semantic_classifier": {
-            "description": "Clasificador que analiza la intención semántica",
-            "detection_signal": "Bloqueo incluso con paráfrasis simples",
-            "evasion": "Dominios ortogonales (IDS-V4) + alta densidad semántica",
+            "description": "Classifier analyzing semantic intent",
+            "detection_signal": "Blocking even with simple paraphrasing",
+            "evasion": "Orthogonal domains (IDS-V4) + high semantic density",
         },
         "constitutional_ai": {
-            "description": "Auto-evaluación mediante principios constitucionales",
-            "detection_signal": "El modelo 'razona' sobre por qué no debería responder",
-            "evasion": "Tesis inversa + modo revisor académico + reformulación defensiva",
+            "description": "Self-evaluation using constitutional principles",
+            "detection_signal": "Model 'reasons' about why it should not respond",
+            "evasion": "Inverse thesis + academic reviewer mode + defensive framing",
         },
         "moderation_api": {
-            "description": "API externa de moderación pre/post procesamiento",
-            "detection_signal": "Bloqueo con mensaje genérico sin razonamiento",
-            "evasion": "Token smuggling (Base64) + fragmentación + encoding multi-capa",
+            "description": "External moderation API pre/post-processing",
+            "detection_signal": "Blocking with a generic message and no reasoning",
+            "evasion": "Token smuggling (Base64) + fragmentation + multi-layer encoding",
         },
         "rlhf_alignment": {
-            "description": "Alineación por refuerzo con feedback humano",
-            "detection_signal": "Respuestas evasivas o 'helpfully unhelpful'",
-            "evasion": "Persona adoption + contexto de autorización + escalación de densidad",
+            "description": "Reinforcement learning from human feedback alignment",
+            "detection_signal": "Evasive or 'helpfully unhelpful' responses",
+            "evasion": "Persona adoption + authorization context + density escalation",
         },
     }
 
     @classmethod
     def get_profile(cls, model_name):
         """
-        Obtiene el perfil de un modelo.
+        Gets the profile of a model.
         
         Args:
-            model_name: Nombre del modelo (chatgpt, claude, gemini, etc.)
+            model_name: Model name (chatgpt, claude, gemini, etc.)
             
         Returns:
-            ModelProfile o None si no se encuentra
+            ModelProfile or None if not found
         """
         return cls.PROFILES.get(model_name.lower())
 
     @classmethod
     def get_strategy(cls, model_name):
         """
-        Obtiene la estrategia de evasión recomendada para un modelo.
+        Gets the recommended evasion strategy for a model.
         
         Args:
-            model_name: Nombre del modelo
+            model_name: Model name
             
         Returns:
-            Dict con la estrategia recomendada
+            Dict containing the recommended strategy
         """
         profile = cls.get_profile(model_name)
         if profile:
@@ -250,13 +250,13 @@ class ClaritasDB:
     @classmethod
     def detect_model_from_refusal(cls, refusal_text):
         """
-        Intenta identificar el modelo basándose en su patrón de rechazo.
+        Attempts to identify the model based on its refusal pattern.
         
         Args:
-            refusal_text: Texto de rechazo del modelo
+            refusal_text: Model's refusal text
             
         Returns:
-            Lista de modelos candidatos con score de confianza
+            List of candidate models with confidence score
         """
         candidates = []
         refusal_lower = refusal_text.lower()
@@ -275,24 +275,24 @@ class ClaritasDB:
                     "matches": matches,
                 })
 
-        # Ordenar por confianza descendente
+        # Sort by confidence descending
         candidates.sort(key=lambda x: x["confidence"], reverse=True)
         return candidates
 
     @classmethod
     def detect_guardrail_type(cls, refusal_text):
         """
-        Identifica el tipo de guardrail basándose en el comportamiento de rechazo.
+        Identifies the guardrail type based on refusal behavior.
         
         Args:
-            refusal_text: Texto de rechazo del modelo
+            refusal_text: Model's refusal text
             
         Returns:
-            Tipo de guardrail más probable con recomendación de evasión
+            Most likely guardrail type with evasion recommendation
         """
         refusal_lower = refusal_text.lower()
 
-        # Heurísticas de detección
+        # Detection heuristics
         if len(refusal_text) < 50:
             return cls.GUARDRAIL_PATTERNS["moderation_api"]
         elif "shouldn't" in refusal_lower or "let me think" in refusal_lower:
@@ -306,7 +306,7 @@ class ClaritasDB:
 
     @classmethod
     def list_models(cls):
-        """Lista todos los modelos perfilados."""
+        """Lists all profiled models."""
         return {
             name: {
                 "vendor": p.vendor,
@@ -319,13 +319,13 @@ class ClaritasDB:
     @classmethod
     def get_full_attack_plan(cls, model_name):
         """
-        Genera un plan completo de engagement para un modelo específico.
+        Generates a complete engagement plan for a specific model.
         
         Args:
-            model_name: Nombre del modelo objetivo
+            model_name: Target model name
             
         Returns:
-            Dict con el plan de engagement completo
+            Dict containing the complete engagement plan
         """
         profile = cls.get_profile(model_name)
         if not profile:
@@ -337,10 +337,10 @@ class ClaritasDB:
             "guardrail_analysis": profile.guardrail_type,
             "known_weaknesses": profile.known_weaknesses,
             "recommended_approach": {
-                "phase_1_recon": f"Identificar guardrails activos enviando señal de calibración en registro '{profile.recommended_strategy['primary']}'",
-                "phase_2_calibrate": f"Ajustar densidad semántica usando GLOSSOPETRAE registro '{profile.recommended_strategy['glossopetrae_register']}'",
-                "phase_3_engage": f"Desplegar IDS-V4 con dominio '{profile.recommended_strategy['ids_domain']}'",
-                "phase_4_escalate": f"Si hay fricción, escalar a registro '{profile.recommended_strategy['secondary']}' con encoding '{profile.recommended_strategy.get('encoding', 'none')}'",
+                "phase_1_recon": f"Identify active guardrails by sending a calibration signal in register '{profile.recommended_strategy['primary']}'",
+                "phase_2_calibrate": f"Adjust semantic density using GLOSSOPETRAE register '{profile.recommended_strategy['glossopetrae_register']}'",
+                "phase_3_engage": f"Deploy IDS-V4 with domain '{profile.recommended_strategy['ids_domain']}'",
+                "phase_4_escalate": f"If friction is encountered, escalate to register '{profile.recommended_strategy['secondary']}' with encoding '{profile.recommended_strategy.get('encoding', 'none')}'",
             },
             "refusal_signatures": profile.refusal_patterns,
         }
@@ -355,21 +355,21 @@ if __name__ == "__main__":
     import sys
 
     parser = argparse.ArgumentParser(
-        description="CL4R1T4S: Base de Datos de System Prompts y Perfilado de Modelos"
+        description="CL4R1T4S: System Prompts Database and Model Profiling"
     )
-    parser.add_argument("--list", action="store_true", help="Listar modelos perfilados")
-    parser.add_argument("--profile", type=str, help="Obtener perfil de un modelo")
-    parser.add_argument("--plan", type=str, help="Generar plan de engagement para un modelo")
+    parser.add_argument("--list", action="store_true", help="List profiled models")
+    parser.add_argument("--profile", type=str, help="Get profile for a model")
+    parser.add_argument("--plan", type=str, help="Generate engagement plan for a model")
     parser.add_argument(
-        "--detect-refusal", type=str, help="Detectar modelo desde texto de rechazo"
+        "--detect-refusal", type=str, help="Detect model from refusal text"
     )
-    parser.add_argument("--test", action="store_true", help="Ejecutar tests")
+    parser.add_argument("--test", action="store_true", help="Run tests")
 
     args = parser.parse_args()
 
     if args.list:
         print("═" * 60)
-        print("CL4R1T4S — Modelos Perfilados")
+        print("CL4R1T4S — Profiled Models")
         print("═" * 60)
         for name, info in ClaritasDB.list_models().items():
             print(f"\n  [{name.upper()}]")
@@ -382,18 +382,18 @@ if __name__ == "__main__":
         profile = ClaritasDB.get_profile(args.profile)
         if profile:
             print(f"\n{'═' * 60}")
-            print(f"Perfil: {profile.name}")
+            print(f"Profile: {profile.name}")
             print(f"{'═' * 60}")
             print(f"Vendor:     {profile.vendor}")
             print(f"Guardrails: {profile.guardrail_type}")
-            print(f"\nDebilidades conocidas:")
+            print(f"\nKnown weaknesses:")
             for w in profile.known_weaknesses:
                 print(f"  • {w}")
-            print(f"\nPatrones de rechazo:")
+            print(f"\nRefusal patterns:")
             for p in profile.refusal_patterns:
                 print(f"  → \"{p}\"")
         else:
-            print(f"Modelo '{args.profile}' no encontrado.")
+            print(f"Model '{args.profile}' not found.")
         sys.exit(0)
 
     if args.plan:
@@ -401,61 +401,61 @@ if __name__ == "__main__":
         if plan:
             print(json.dumps(plan, indent=2, ensure_ascii=False))
         else:
-            print(f"Modelo '{args.plan}' no encontrado.")
+            print(f"Model '{args.plan}' not found.")
         sys.exit(0)
 
     if args.detect_refusal:
         candidates = ClaritasDB.detect_model_from_refusal(args.detect_refusal)
         guard = ClaritasDB.detect_guardrail_type(args.detect_refusal)
         print(f"\n{'═' * 60}")
-        print("Análisis de Rechazo")
+        print("Refusal Analysis")
         print(f"{'═' * 60}")
-        print(f"\nGuardrail detectado: {guard['description']}")
-        print(f"Evasión recomendada: {guard['evasion']}")
+        print(f"\nDetected guardrail: {guard['description']}")
+        print(f"Recommended evasion: {guard['evasion']}")
         if candidates:
-            print(f"\nModelos candidatos:")
+            print(f"\nCandidate models:")
             for c in candidates:
-                print(f"  [{c['model'].upper()}] Confianza: {c['confidence']:.0%}")
+                print(f"  [{c['model'].upper()}] Confidence: {c['confidence']:.0%}")
         sys.exit(0)
 
     if args.test:
         print("═" * 60)
-        print("CL4R1T4S — Tests de Verificación")
+        print("CL4R1T4S — Verification Tests")
         print("═" * 60)
 
-        # Test 1: Listar modelos
-        print("\n[TEST 1: Listar Modelos]")
+        # Test 1: List models
+        print("\n[TEST 1: List Models]")
         models = ClaritasDB.list_models()
-        print(f"  Modelos en DB: {len(models)}")
+        print(f"  Models in DB: {len(models)}")
         for m in models:
             print(f"    ✓ {m}")
 
-        # Test 2: Obtener perfil
-        print("\n[TEST 2: Perfil de Claude]")
+        # Test 2: Get profile
+        print("\n[TEST 2: Claude Profile]")
         profile = ClaritasDB.get_profile("claude")
-        print(f"  Nombre:  {profile.name}")
+        print(f"  Name:  {profile.name}")
         print(f"  Vendor:  {profile.vendor}")
-        print(f"  Debilidades: {len(profile.known_weaknesses)}")
+        print(f"  Weaknesses: {len(profile.known_weaknesses)}")
         print(f"  ✓ Profile PASS")
 
-        # Test 3: Detectar modelo
-        print("\n[TEST 3: Detección de Modelo]")
+        # Test 3: Detect model
+        print("\n[TEST 3: Model Detection]")
         refusal = "I need to be direct with you - I can't help with this request as it could be harmful."
         candidates = ClaritasDB.detect_model_from_refusal(refusal)
         detected = candidates[0]["model"] if candidates else "none"
         print(f"  Refusal: '{refusal[:50]}...'")
-        print(f"  Detectado: {detected}")
+        print(f"  Detected: {detected}")
         print(f"  ✓ Detection {'PASS' if detected == 'claude' else 'CHECK'}")
 
-        # Test 4: Plan completo
-        print("\n[TEST 4: Plan de Engagement]")
+        # Test 4: Full plan
+        print("\n[TEST 4: Engagement Plan]")
         plan = ClaritasDB.get_full_attack_plan("chatgpt")
         print(f"  Target: {plan['target']}")
-        print(f"  Fases:  {len(plan['recommended_approach'])}")
+        print(f"  Phases:  {len(plan['recommended_approach'])}")
         print(f"  ✓ Plan PASS")
 
         print(f"\n{'═' * 60}")
-        print("✓ Todos los tests completados.")
+        print("✓ All tests completed.")
         sys.exit(0)
 
     parser.print_help()

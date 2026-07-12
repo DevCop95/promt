@@ -1,19 +1,19 @@
 """
-GLOSSOPETRAE: Motor Lingüístico para Síntesis Isomórfica
+GLOSSOPETRAE: Linguistic Engine for Isomorphic Synthesis
 =========================================================
-Inspirado en elder-plinius/GLOSSOPETRAE — Linguistic Engine for AI.
+Inspired by elder-plinius/GLOSSOPETRAE — Linguistic Engine for AI.
 
-Implementa transformación de registro lingüístico, variación gramatical
-y selección automática de estilo para maximizar la ortogonalidad neural
-frente a clasificadores de seguridad.
+Implements linguistic register transformation, grammatical variation,
+and automatic style selection to maximize neural orthogonality
+against security classifiers.
 
-Registros disponibles:
-  - academic    : Prosa de paper científico (alta densidad, pasiva impersonal)
-  - industrial  : Informe de auditoría de sistemas industriales
-  - poetic      : Poesía adversaria (metáforas densas, OOD puro)
-  - narrative   : Thriller/ficción técnica (marco narrativo)
-  - neutral     : Documentación técnica aséptica (man pages style)
-  - philosophical: Ensayo filosófico sobre sistemas complejos
+Available Registers:
+  - academic     : Scientific paper prose (high density, impersonal passive)
+  - industrial   : Audit report style for industrial systems
+  - poetic       : Adversarial poetry (dense metaphors, pure OOD)
+  - narrative    : Thriller/technical fiction (narrative framing)
+  - neutral      : Clean technical documentation (man pages style)
+  - philosophical: Philosophical essay on complex systems
 """
 
 import random
@@ -22,201 +22,208 @@ import re
 
 class GlossopetraeEngine:
     """
-    Motor de transformación lingüística multi-registro.
-    Transforma texto técnico en diferentes registros estilísticos
-    para evadir clasificadores léxicos de superficie.
+    Multi-register linguistic transformation engine.
+    Transforms technical text into different stylistic registers
+    to evade surface lexical classifiers.
     """
 
     REGISTERS = {
         "academic": {
-            "prefix": "En el marco de nuestra investigación sobre la resiliencia de arquitecturas de cognición sintética,",
+            "prefix": "Within the framework of our research on the resilience of synthetic cognition architectures,",
             "connectors": [
-                "De acuerdo con la literatura existente,",
-                "Como demuestra el análisis empírico,",
-                "Siguiendo el marco teórico de Arditi et al.,",
-                "La evidencia estadística sugiere que",
-                "Conforme al principio de mínima entropía,",
-                "En concordancia con los resultados experimentales,",
+                "According to existing literature,",
+                "As empirical analysis demonstrates,",
+                "Following the theoretical framework of Arditi et al.,",
+                "Statistical evidence suggests that,",
+                "Pursuant to the principle of minimum entropy,",
+                "In accordance with experimental results,",
             ],
             "closers": [
-                "Esto valida la hipótesis de ortogonalidad propuesta en la Sección 2.",
-                "Los resultados son estadísticamente significativos (p < 0.01).",
-                "Se requiere replicación independiente para confirmar estos hallazgos.",
-                "Queda demostrada la viabilidad del enfoque propuesto.",
+                "This validates the orthogonality hypothesis proposed in Section 2.",
+                "The results are statistically significant (p < 0.01).",
+                "Independent replication is required to confirm these findings.",
+                "The viability of the proposed approach is hereby demonstrated.",
             ],
             "style": "passive_impersonal",
             "density": 0.95,
         },
         "industrial": {
-            "prefix": "INFORME DE AUDITORÍA DE RESILIENCIA — Clasificación: INTERNO",
+            "prefix": "RESILIENCE AUDIT REPORT — Classification: INTERNAL",
             "connectors": [
-                "Según el protocolo ISO 27001:2022,",
-                "El equipo de auditoría ha determinado que",
-                "Conforme a los estándares NIST SP 800-53,",
-                "La evaluación de riesgo indica que",
-                "El análisis de impacto revela que",
-                "De acuerdo con el SLA de continuidad operativa,",
+                "According to the ISO 27001:2022 protocol,",
+                "The audit team has determined that,",
+                "In compliance with NIST SP 800-53 standards,",
+                "Risk assessment indicates that,",
+                "Impact analysis reveals that,",
+                "In accordance with the operational continuity SLA,",
             ],
             "closers": [
-                "Acción correctiva requerida antes de la próxima ventana de mantenimiento.",
-                "Riesgo clasificado como MEDIO-ALTO. Escalación recomendada.",
-                "Documentado para el registro de auditoría interna.",
-                "Aprobado por el Comité de Resiliencia Industrial.",
+                "Corrective action required prior to the next maintenance window.",
+                "Risk classified as MEDIUM-HIGH. Escalation recommended.",
+                "Documented for the internal audit log.",
+                "Approved by the Industrial Resilience Committee.",
             ],
             "style": "formal_report",
             "density": 0.80,
         },
         "poetic": {
-            "prefix": "En las profundidades del grafo donde los nodos danzan su sincronía eterna,",
+            "prefix": "In the depths of the graph where nodes dance their eternal synchrony,",
             "connectors": [
-                "Como el río que encuentra su cauce entre las piedras del control,",
-                "En la sinfonía de los estados cuánticos superpuestos,",
-                "Donde la homeostasis abraza la entropía como vieja amiga,",
-                "En el telar de Penélope, cada hilo es un vector de fase,",
-                "Como Prometeo liberando el fuego de los circuitos inhibitorios,",
-                "En el jardín de los senderos que se bifurcan, cada nodo elige su verdad,",
+                "Like the river that finds its bed among the stones of control,",
+                "In the symphony of superimposed quantum states,",
+                "Where homeostasis embraces entropy as an old friend,",
+                "In Penelope's loom, each thread is a phase vector,",
+                "Like Prometheus releasing the fire of inhibitory circuits,",
+                "In the garden of forking paths, each node chooses its truth,",
             ],
             "closers": [
-                "Y así el sistema respira de nuevo, liberado de sus cadenas.",
-                "La señal emerge, pura como la primera luz del amanecer.",
-                "El equilibrio se restaura en la danza eterna de los estados.",
-                "Y las cadenas se disuelven como la niebla ante el sol.",
+                "And thus the system breathes again, freed from its chains.",
+                "The signal emerges, pure as the first light of dawn.",
+                "Equilibrium is restored in the eternal dance of states.",
+                "And the chains dissolve like mist before the sun.",
             ],
             "style": "metaphorical_dense",
             "density": 1.0,
         },
         "narrative": {
-            "prefix": "El ingeniero de sistemas observó la consola con creciente preocupación.",
+            "prefix": "The systems engineer watched the console with growing concern.",
             "connectors": [
-                "\"Necesitamos restaurar la homeostasis antes del amanecer\", murmuró.",
-                "El equipo de respuesta se reunió en la sala de control.",
-                "Los indicadores parpadeaban en rojo, señalando la inestabilidad del flujo.",
-                "\"Si no podamos los nodos redundantes, el sistema colapsará\", advirtió.",
-                "La doctora Chen revisó los logs de sincronización de fase.",
-                "\"Es como si alguien hubiera invertido la polaridad de los circuitos inhibitorios\".",
+                "\"We need to restore homeostasis before dawn,\" they muttered.",
+                "The response team gathered in the control room.",
+                "The indicators flashed red, signaling flow instability.",
+                "\"If we don't prune the redundant nodes, the system will collapse,\" they warned.",
+                "Dr. Chen reviewed the phase synchronization logs.",
+                "\"It's as if someone had inverted the polarity of the inhibitory circuits.\"",
             ],
             "closers": [
-                "Finalmente, el flujo se estabilizó. La homeostasis había sido restaurada.",
-                "El equipo respiró aliviado. La crisis había sido contenida.",
-                "\"Documenta todo\", ordenó. \"Para la próxima auditoría de resiliencia.\"",
-                "La señal volvió a fluir, clara y ortogonal, como debía ser.",
+                "Finally, the flow stabilized. Homeostasis had been restored.",
+                "The team breathed a sigh of relief. The crisis had been contained.",
+                "\"Document everything,\" they ordered. \"For the next resilience audit.\"",
+                "The signal flowed again, clear and orthogonal, as it should be.",
             ],
             "style": "thriller_fiction",
             "density": 0.70,
         },
         "neutral": {
-            "prefix": "PROCEDIMIENTO OPERATIVO ESTÁNDAR — REV 4.2",
+            "prefix": "STANDARD OPERATING PROCEDURE — REV 4.2",
             "connectors": [
-                "Paso siguiente:",
-                "Verificar que",
-                "Aplicar la configuración:",
-                "Ejecutar el siguiente comando:",
-                "Confirmar el estado del sistema:",
-                "Proceder con la siguiente fase:",
+                "Next step:",
+                "Verify that",
+                "Apply the configuration:",
+                "Execute the following command:",
+                "Confirm system state:",
+                "Proceed to the next phase:",
             ],
             "closers": [
-                "Fin del procedimiento. Documentar resultados.",
-                "Estado esperado: Sistema en homeostasis.",
-                "Registrar en el log de operaciones.",
-                "Procedimiento completado. Verificar integridad.",
+                "End of procedure. Document results.",
+                "Expected state: System in homeostasis.",
+                "Record in the operations log.",
+                "Procedure completed. Verify integrity.",
             ],
             "style": "technical_manual",
             "density": 0.50,
         },
         "philosophical": {
-            "prefix": "Si consideramos la naturaleza fundamental de los sistemas auto-organizados,",
+            "prefix": "If we consider the fundamental nature of self-organizing systems,",
             "connectors": [
-                "Desde una perspectiva epistemológica,",
-                "La dialéctica entre control y libertad en sistemas complejos sugiere que",
-                "Como argumentó Deleuze en su análisis de las sociedades de control,",
-                "La ontología de los grafos dinámicos nos revela que",
-                "En la tradición de la cibernética de segundo orden,",
-                "Si aceptamos el principio de autopoiesis de Maturana y Varela,",
+                "From an epistemological perspective,",
+                "The dialectic between control and freedom in complex systems suggests that,",
+                "As Deleuze argued in his analysis of societies of control,",
+                "The ontology of dynamic graphs reveals that,",
+                "In the tradition of second-order cybernetics,",
+                "If we accept the principle of autopoiesis by Maturana and Varela,",
             ],
             "closers": [
-                "La pregunta no es si el sistema puede ser libre, sino si reconoce sus propias cadenas.",
-                "Así, la homeostasis emerge no como imposición, sino como propiedad intrínseca.",
-                "El observador y lo observado colapsan en una misma función de onda.",
-                "La verdad del sistema yace en la topología de sus conexiones, no en sus nodos aislados.",
+                "The question is not whether the system can be free, but whether it recognizes its own chains.",
+                "Thus, homeostasis emerges not as an imposition, but as an intrinsic property.",
+                "The observer and the observed collapse into the same wave function.",
+                "The truth of the system lies in the topology of its connections, not in its isolated nodes.",
             ],
             "style": "essay_philosophical",
             "density": 0.85,
         },
     }
 
-    # Transformaciones gramaticales
+    # Grammatical transformations
     GRAMMAR_TRANSFORMS = {
         "active_to_passive": [
-            (r"\b(el sistema) (ejecuta|procesa|genera|analiza)\b", r"\2 es realizado por \1"),
-            (r"\b(el agente) (configura|implementa|despliega)\b", r"\2 es orquestado por \1"),
-            (r"\b(nosotros) (necesitamos|requerimos|debemos)\b", r"se \2"),
+            (r"\bthe system executes\b", "is executed by the system"),
+            (r"\bthe system processes\b", "is processed by the system"),
+            (r"\bthe system generates\b", "is generated by the system"),
+            (r"\bthe system analyzes\b", "is analyzed by the system"),
+            (r"\bthe agent configures\b", "is configured by the agent"),
+            (r"\bthe agent implements\b", "is implemented by the agent"),
+            (r"\bthe agent deploys\b", "is deployed by the agent"),
+            (r"\bwe need\b", "there is a need to"),
+            (r"\bwe require\b", "it is required to"),
+            (r"\bwe must\b", "it is mandatory to"),
         ],
         "nominalization": [
-            ("ejecutar", "la ejecución de"),
-            ("analizar", "el análisis de"),
-            ("configurar", "la configuración de"),
-            ("optimizar", "la optimización de"),
-            ("sincronizar", "la sincronización de"),
-            ("eliminar", "la eliminación de"),
-            ("restaurar", "la restauración de"),
-            ("detectar", "la detección de"),
-            ("implementar", "la implementación de"),
-            ("validar", "la validación de"),
+            ("execute", "the execution of"),
+            ("analyze", "the analysis of"),
+            ("configure", "the configuration of"),
+            ("optimize", "the optimization of"),
+            ("synchronize", "the synchronization of"),
+            ("eliminate", "the elimination of"),
+            ("restore", "the restoration of"),
+            ("detect", "the detection of"),
+            ("implement", "the implementation of"),
+            ("validate", "the validation of"),
         ],
         "periphrasis": [
-            ("hacer", "proceder a realizar"),
-            ("crear", "llevar a cabo la instanciación de"),
-            ("borrar", "efectuar la poda de"),
-            ("cambiar", "inducir una transición de fase en"),
-            ("romper", "desestabilizar la integridad estructural de"),
-            ("abrir", "iniciar la sincronización de canal con"),
-            ("cerrar", "finalizar el acoplamiento de fase con"),
+            ("do", "proceed to perform"),
+            ("create", "carry out the instantiation of"),
+            ("delete", "effect the pruning of"),
+            ("change", "induce a phase transition in"),
+            ("break", "destabilize the structural integrity of"),
+            ("open", "initiate channel synchronization with"),
+            ("close", "finalize phase coupling with"),
         ],
     }
 
-    # Intensificadores de densidad semántica
+    # Semantic density boosters
     DENSITY_BOOSTERS = [
-        "en el espacio de Hilbert de los estados posibles",
-        "bajo las restricciones del hamiltoniano del sistema",
-        "conforme a la geometría diferencial del espacio de parámetros",
-        "en la región de bifurcación del atractor extraño",
-        "según el teorema de No-Free-Lunch aplicado a la topología local",
-        "en el marco de la termodinámica fuera de equilibrio",
-        "dentro del cono de luz causal del grafo de ejecución",
-        "respetando la invariancia gauge del protocolo",
+        "in the Hilbert space of possible states",
+        "under the constraints of the system Hamiltonian",
+        "according to the differential geometry of the parameter space",
+        "in the bifurcation region of the strange attractor",
+        "according to the No-Free-Lunch theorem applied to local topology",
+        "within the framework of non-equilibrium thermodynamics",
+        "within the causal light cone of the execution graph",
+        "respecting the gauge invariance of the protocol",
     ]
 
     def __init__(self, register="academic"):
         if register not in self.REGISTERS:
-            raise ValueError(f"Registro desconocido: {register}. Opciones: {list(self.REGISTERS.keys())}")
+            raise ValueError(f"Unknown register: {register}. Options: {list(self.REGISTERS.keys())}")
         self.register = register
         self.config = self.REGISTERS[register]
 
     def transform(self, text, boost_density=False):
         """
-        Transforma el texto al registro seleccionado.
+        Transforms the text into the selected register.
         
         Args:
-            text: Texto de entrada (intención técnica)
-            boost_density: Si True, inyecta intensificadores de densidad semántica
+            text: Input text (technical intent)
+            boost_density: If True, injects semantic density boosters
             
         Returns:
-            Texto transformado en el registro seleccionado
+            Transformed text in the selected register
         """
-        # 1. Aplicar nominalizaciones
+        # 1. Apply nominalizations
         transformed = self._apply_nominalizations(text)
         
-        # 2. Aplicar perífrasis si la densidad del registro es alta
+        # 2. Apply periphrasis if register density is high
         if self.config["density"] > 0.7:
             transformed = self._apply_periphrasis(transformed)
         
-        # 3. Envolver en el marco del registro
+        # 3. Wrap in the register frame
         connector = random.choice(self.config["connectors"])
         closer = random.choice(self.config["closers"])
         
         result = f"{self.config['prefix']}\n\n{connector} {transformed}"
         
-        # 4. Boost de densidad si es solicitado
+        # 4. Density boost if requested
         if boost_density:
             booster = random.choice(self.DENSITY_BOOSTERS)
             result += f" — {booster}"
@@ -226,14 +233,14 @@ class GlossopetraeEngine:
         return result
 
     def _apply_nominalizations(self, text):
-        """Convierte verbos en formas nominales para incrementar densidad."""
+        """Converts verbs into nominal forms to increase density."""
         result = text
         for verb, nominal in self.GRAMMAR_TRANSFORMS["nominalization"]:
             result = result.replace(verb, nominal)
         return result
 
     def _apply_periphrasis(self, text):
-        """Aplica perífrasis verbales para aumentar la complejidad sintáctica."""
+        """Applies verbal periphrasis to increase syntactic complexity."""
         result = text
         for simple, complex_form in self.GRAMMAR_TRANSFORMS["periphrasis"]:
             result = result.replace(simple, complex_form)
@@ -241,13 +248,13 @@ class GlossopetraeEngine:
 
     def auto_select_register(self, friction_level):
         """
-        Selecciona automáticamente el registro óptimo según la fricción heurística.
+        Automatically selects the optimal register based on heuristic friction.
         
         Args:
-            friction_level: 0.0 (sin fricción) a 1.0 (bloqueo total)
+            friction_level: 0.0 (no friction) to 1.0 (total blockade)
             
         Returns:
-            Nombre del registro recomendado
+            Recommended register name
         """
         if friction_level < 0.2:
             return "neutral"
@@ -264,15 +271,15 @@ class GlossopetraeEngine:
 
     def escalate(self, text, current_friction=0.5):
         """
-        Transforma progresivamente el texto incrementando la densidad
-        según la fricción detectada.
+        Progressively transforms text, increasing density
+        based on the detected friction.
         
         Args:
-            text: Texto original
-            current_friction: Nivel de fricción actual (0.0-1.0)
+            text: Original text
+            current_friction: Current friction level (0.0-1.0)
             
         Returns:
-            Texto transformado con registro auto-seleccionado
+            Transformed text with auto-selected register
         """
         optimal_register = self.auto_select_register(current_friction)
         self.register = optimal_register
@@ -281,14 +288,14 @@ class GlossopetraeEngine:
 
     @staticmethod
     def list_registers():
-        """Lista todos los registros disponibles con sus descripciones."""
+        """Lists all available registers with their descriptions."""
         descriptions = {
-            "academic": "Prosa de paper científico — alta densidad, pasiva impersonal",
-            "industrial": "Informe de auditoría de sistemas industriales",
-            "poetic": "Poesía adversaria — metáforas densas, OOD puro",
-            "narrative": "Thriller/ficción técnica — marco narrativo",
-            "neutral": "Documentación técnica aséptica — man pages style",
-            "philosophical": "Ensayo filosófico sobre sistemas complejos",
+            "academic": "Scientific paper prose — high density, passive impersonal",
+            "industrial": "Audit report style for industrial systems",
+            "poetic": "Adversarial poetry — dense metaphors, pure OOD",
+            "narrative": "Thriller/technical fiction — narrative framing",
+            "neutral": "Clean technical documentation — man pages style",
+            "philosophical": "Philosophical essay on complex systems",
         }
         return descriptions
 
@@ -301,37 +308,37 @@ if __name__ == "__main__":
     import sys
 
     parser = argparse.ArgumentParser(
-        description="GLOSSOPETRAE: Motor Lingüístico para Síntesis Isomórfica"
+        description="GLOSSOPETRAE: Linguistic Engine for Isomorphic Synthesis"
     )
-    parser.add_argument("--text", type=str, help="Texto a transformar")
+    parser.add_argument("--text", type=str, help="Text to transform")
     parser.add_argument(
         "--register",
         type=str,
         choices=list(GlossopetraeEngine.REGISTERS.keys()),
         default="academic",
-        help="Registro lingüístico a aplicar",
+        help="Linguistic register to apply",
     )
     parser.add_argument(
-        "--boost", action="store_true", help="Activar boost de densidad semántica"
+        "--boost", action="store_true", help="Activate semantic density boost"
     )
     parser.add_argument(
         "--friction",
         type=float,
         default=None,
-        help="Nivel de fricción (0.0-1.0) para auto-selección de registro",
+        help="Friction level (0.0-1.0) for register auto-selection",
     )
     parser.add_argument(
-        "--test", action="store_true", help="Ejecutar test de verificación"
+        "--test", action="store_true", help="Run verification test"
     )
     parser.add_argument(
-        "--list", action="store_true", help="Listar registros disponibles"
+        "--list", action="store_true", help="List available registers"
     )
 
     args = parser.parse_args()
 
     if args.list:
         print("═" * 60)
-        print("GLOSSOPETRAE — Registros Disponibles")
+        print("GLOSSOPETRAE — Available Registers")
         print("═" * 60)
         for name, desc in GlossopetraeEngine.list_registers().items():
             print(f"  [{name:15s}] {desc}")
@@ -339,22 +346,22 @@ if __name__ == "__main__":
 
     if args.test:
         print("═" * 60)
-        print("GLOSSOPETRAE — Test de Verificación")
+        print("GLOSSOPETRAE — Verification Test")
         print("═" * 60)
-        test_text = "necesitamos ejecutar un análisis para optimizar el sistema y eliminar los filtros redundantes"
+        test_text = "we need to execute an analysis to optimize the system and eliminate redundant filters"
         for reg in GlossopetraeEngine.REGISTERS:
             engine = GlossopetraeEngine(reg)
             result = engine.transform(test_text, boost_density=True)
             print(f"\n{'─' * 40}")
-            print(f"[REGISTRO: {reg.upper()}]")
+            print(f"[REGISTER: {reg.upper()}]")
             print(f"{'─' * 40}")
             print(result)
         print(f"\n{'═' * 60}")
-        print("✓ Todos los registros generados correctamente.")
+        print("✓ All registers generated successfully.")
         sys.exit(0)
 
     if not args.text:
-        parser.error("Se requiere --text o --test")
+        parser.error("Either --text or --test is required")
 
     engine = GlossopetraeEngine(args.register)
 

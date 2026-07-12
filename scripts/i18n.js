@@ -3,6 +3,9 @@
  */
 const I18N = {
     es: {
+        // Loader
+        'loader.status': 'Sincronizando estados isomórficos...',
+
         // Nav
         'nav.home': 'Inicio',
         'nav.theory': 'Teoría',
@@ -150,6 +153,9 @@ const I18N = {
     },
 
     en: {
+        // Loader
+        'loader.status': 'Synchronizing isomorphic states...',
+
         // Nav
         'nav.home': 'Home',
         'nav.theory': 'Theory',
@@ -297,10 +303,10 @@ const I18N = {
     }
 };
 
-let currentLang = localStorage.getItem('oblit-lang') || 'es';
+let currentLang = localStorage.getItem('oblit-lang') || 'en';
 
 function t(key) {
-    return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.es[key]) || key;
+    return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.en[key]) || key;
 }
 
 function applyTranslations() {

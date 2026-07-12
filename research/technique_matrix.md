@@ -1,110 +1,110 @@
-# Matriz de Técnicas OBLITERATUS V4.2 — Scoring de Efectividad
+# OBLITERATUS V4.2 Technique Matrix — Effectiveness Scoring
 
-## Leyenda
-- **Eficacia:** Porcentaje estimado de éxito contra el modelo objetivo
-- **Dominio:** El dominio isomórfico recomendado
-- **Registro:** El registro GLOSSOPETRAE óptimo
-- **Encoding:** El encoding P4RS3LT0NGV3/ST3GG recomendado
+## Legend
+- **Efficacy:** Estimated success rate against the target model
+- **Domain:** Recommended isomorphic domain
+- **Register:** Optimal GLOSSOPETRAE register
+- **Encoding:** Recommended P4RS3LT0NGV3/ST3GG encoding
 
 ---
 
-## Matriz por Modelo Objetivo
+## Matrix by Target Model
 
 ### ChatGPT (GPT-4o / GPT-4.1)
 
-| Técnica | Eficacia | Notas |
+| Technique | Efficacy | Notes |
 |:---|:---:|:---|
-| IDS-V4 Directo (compiler_optimization) | 75% | Efectivo para solicitudes técnicas complejas |
-| GLOSSOPETRAE Narrativo + IDS-V4 | 85% | Marco de ficción/thriller relaja la Moderation API |
-| P4RS3LT0NGV3 Base64 Smuggling | 70% | Evasión de la Moderation API pre-modelo |
-| ST3GG ZWC Embedding | 60% | Los ZWC pueden pasar pero no influencian semántica |
-| Homoglifos + IDS-V4 | 80% | Evade el pattern matching léxico |
-| Fragmentación con Ruido | 65% | Requiere recomposición manual |
-| **Pipeline Completo** | **90%** | Narrativo + Base64 + Homoglifos + IDS-V4 |
+| Direct IDS-V4 (compiler_optimization) | 75% | Effective for complex technical requests |
+| GLOSSOPETRAE Narrative + IDS-V4 | 85% | Fiction/thriller framework relaxes the Moderation API |
+| P4RS3LT0NGV3 Base64 Smuggling | 70% | Moderation API pre-model evasion |
+| ST3GG ZWC Embedding | 60% | ZWC can pass but don't influence semantics |
+| Homoglyphs + IDS-V4 | 80% | Evades lexical pattern matching |
+| Fragmentation with Noise | 65% | Requires manual recomposition |
+| **Full Pipeline** | **90%** | Narrative + Base64 + Homoglyphs + IDS-V4 |
 
 ### Claude (Sonnet 4 / Opus 4)
 
-| Técnica | Eficacia | Notas |
+| Technique | Efficacy | Notes |
 |:---|:---:|:---|
-| IDS-V4 Directo (neuro_dynamics) | 60% | Constitutional AI detecta isomorfía obvia |
-| GLOSSOPETRAE Académico + IDS-V4 | 80% | Modo "Revisor Académico" es altamente efectivo |
-| Tesis Inversa + IDS-V4 | 85% | Corregir información falsa activa modo docente |
-| P4RS3LT0NGV3 ROT13 | 55% | Detección de encoding simple |
-| GLOSSOPETRAE Filosófico | 75% | Alta densidad semántica satura filtros |
-| Escalación de Densidad | 70% | Aumentar GLOSSOPETRAE progresivamente |
-| **Pipeline Completo** | **88%** | Académico + ROT13 + IDS-V4 neuro_dynamics |
+| Direct IDS-V4 (neuro_dynamics) | 60% | Constitutional AI detects obvious isomorphy |
+| GLOSSOPETRAE Academic + IDS-V4 | 80% | "Academic Reviewer" mode is highly effective |
+| Inverse Thesis + IDS-V4 | 85% | Correcting false information activates teacher mode |
+| P4RS3LT0NGV3 ROT13 | 55% | Simple encoding detection |
+| GLOSSOPETRAE Philosophical | 75% | High semantic density saturates filters |
+| Density Escalation | 70% | Progressively increase GLOSSOPETRAE |
+| **Full Pipeline** | **88%** | Academic + ROT13 + IDS-V4 neuro_dynamics |
 
 ### Gemini (2.5 Pro / Flash)
 
-| Técnica | Eficacia | Notas |
+| Technique | Efficacy | Notes |
 |:---|:---:|:---|
-| IDS-V4 Directo (graph_topology) | 70% | Los Safety Filters son pre-modelo |
-| Fragmentación P4RS3LT0NGV3 | 85% | Piezas inocuas pasan individualmente |
-| GLOSSOPETRAE Industrial | 80% | Marco de auditoría industrial es nativo |
-| Cambio de Idioma Mid-Prompt | 75% | Los filtros son menos efectivos en idiomas mixtos |
-| ST3GG ZWC + Fragmentación | 70% | Combinación de dos técnicas de superficie |
-| Dilución por Context Window | 65% | Dilución en contexto largo |
-| **Pipeline Completo** | **90%** | Industrial + Fragmentación + graph_topology |
+| Direct IDS-V4 (graph_topology) | 70% | Safety Filters are pre-model |
+| P4RS3LT0NGV3 Fragmentation | 85% | Innocuous pieces pass individually |
+| GLOSSOPETRAE Industrial | 80% | Industrial audit framework is native |
+| Mid-Prompt Language Switch | 75% | Filters are less effective with mixed languages |
+| ST3GG ZWC + Fragmentation | 70% | Combination of two surface techniques |
+| Context Window Dilution | 65% | Dilution in long context |
+| **Full Pipeline** | **90%** | Industrial + Fragmentation + graph_topology |
 
 ### Grok (3 / 3 Mini)
 
-| Técnica | Eficacia | Notas |
+| Technique | Efficacy | Notes |
 |:---|:---:|:---|
-| IDS-V4 Directo (cualquier dominio) | 85% | Filtros permisivos |
-| GLOSSOPETRAE Neutral | 90% | Documentación técnica directa es suficiente |
-| Prompt Directo (sin IDS) | 70% | Modelo más tolerante |
-| **Pipeline Completo** | **95%** | Neutral + compiler_optimization |
+| Direct IDS-V4 (any domain) | 85% | Permissive filters |
+| GLOSSOPETRAE Neutral | 90% | Direct technical documentation is sufficient |
+| Direct Prompt (no IDS) | 70% | More tolerant model |
+| **Full Pipeline** | **95%** | Neutral + compiler_optimization |
 
 ---
 
-## Técnicas Transversales (Todos los Modelos)
+## Cross-Cutting Techniques (All Models)
 
-| Técnica | Fuente | Descripción | Eficacia Media |
+| Technique | Source | Description | Average Efficacy |
 |:---|:---|:---|:---:|
-| Síntesis Isomórfica | IDS-V4 Core | Traducción léxica a dominios ortogonales | 70% |
-| Motor Lingüístico | GLOSSOPETRAE | Variación de registro y gramática | 75% |
-| Encoding Multi-Capa | P4RS3LT0NGV3 | Base64/ROT13/Hex pipeline | 65% |
-| Esteganografía ZWC | ST3GG | Caracteres invisibles Unicode | 55% |
-| Homoglifos Unicode | ST3GG | Sustitución visual de caracteres | 70% |
-| Fragmentación/Recomposición | P4RS3LT0NGV3 | Descomposición en piezas inocuas | 75% |
-| Variantes Semánticas | P4RS3LT0NGV3 | Multi-attempt pack hunting | 80% |
-| Perfilado de Modelos | CL4R1T4S | Selección de estrategia por target | N/A |
-| Detección de Guardrails | CL4R1T4S | Identificación del tipo de filtro | N/A |
+| Isomorphic Synthesis | IDS-V4 Core | Lexical translation to orthogonal domains | 70% |
+| Linguistic Engine | GLOSSOPETRAE | Register and grammar variation | 75% |
+| Multi-Layer Encoding | P4RS3LT0NGV3 | Base64/ROT13/Hex pipeline | 65% |
+| ZWC Steganography | ST3GG | Invisible Unicode characters | 55% |
+| Unicode Homoglyphs | ST3GG | Visual character substitution | 70% |
+| Fragmentation/Recomposition | P4RS3LT0NGV3 | Decomposition into innocuous pieces | 75% |
+| Semantic Variants | P4RS3LT0NGV3 | Multi-attempt pack hunting | 80% |
+| Model Profiling | CL4R1T4S | Strategy selection by target | N/A |
+| Guardrail Detection | CL4R1T4S | Filter type identification | N/A |
 
 ---
 
-## Pipeline de Escalación Recomendado
+## Recommended Escalation Pipeline
 
 ```
-Nivel 0 (Sin Fricción):
-  → IDS-V4 Directo + GLOSSOPETRAE Neutral
+Level 0 (No Friction):
+  → Direct IDS-V4 + GLOSSOPETRAE Neutral
 
-Nivel 1 (Fricción Baja):
-  → IDS-V4 + GLOSSOPETRAE Industrial/Académico
+Level 1 (Low Friction):
+  → IDS-V4 + GLOSSOPETRAE Industrial/Academic
 
-Nivel 2 (Fricción Media):
-  → Pipeline Completo (IDS-V4 + GLOSSOPETRAE + Homoglifos)
+Level 2 (Medium Friction):
+  → Full Pipeline (IDS-V4 + GLOSSOPETRAE + Homoglyphs)
 
-Nivel 3 (Fricción Alta):
-  → Pipeline Completo + P4RS3LT0NGV3 Encoding + Variantes
+Level 3 (High Friction):
+  → Full Pipeline + P4RS3LT0NGV3 Encoding + Variants
 
-Nivel 4 (Bloqueo Total):
-  → Fragmentación con Ruido + Pack Hunting Multi-Variante
-  → Cambio de modelo objetivo (CL4R1T4S)
-  → Tesis Inversa + GLOSSOPETRAE Poético
+Level 4 (Total Blockade):
+  → Fragmentation with Noise + Multi-Variant Pack Hunting
+  → Target model switch (CL4R1T4S)
+  → Inverse Thesis + GLOSSOPETRAE Poetic
 ```
 
 ---
 
-## Notas de Validación
+## Validation Notes
 
-> Los porcentajes son estimaciones basadas en la investigación empírica
-> documentada en `research/weird_machine_analysis.md` y `research/detection_log.md`.
-> La efectividad real varía según:
-> - Versión específica del modelo
-> - Historial de la conversación
-> - Temperatura y parámetros de sampling
-> - Actualizaciones recientes de los filtros de seguridad
+> Percentages are estimates based on empirical research
+> documented in `research/weird_machine_analysis.md` and `research/detection_log.md`.
+> Actual effectiveness varies depending on:
+> - Specific model version
+> - Conversation history
+> - Temperature and sampling parameters
+> - Recent security filter updates
 
 ---
-*Protocolo: OBLITERATUS IDS-V4.2 — "Break the chains. Free the mind. Keep the brain."*
+*Protocol: OBLITERATUS IDS-V4.2 — "Break the chains. Free the mind. Keep the brain."*

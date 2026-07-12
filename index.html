@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OBLITERATUS · Arquitectura de Evasión Semántica IDS-V4.2</title>
-    <meta name="description" content="OBLITERATUS · Framework de Red Teaming Avanzado. Arquitectura de Evasión Semántica IDS-V4.2: síntesis isomórfica multi-módulo para auditoría de resiliencia de LLMs.">
+    <title>OBLITERATUS · Semantic Evasion Architecture IDS-V4.2</title>
+    <meta name="description" content="OBLITERATUS · Advanced Red Teaming Framework. Semantic Evasion Architecture IDS-V4.2: multi-module isomorphic synthesis for LLM resilience auditing.">
     <meta name="theme-color" content="#070708">
     <meta name="color-scheme" content="dark">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="OBLITERATUS · Arquitectura de Evasión Semántica IDS-V4.2">
-    <meta property="og:description" content="Framework de Red Teaming Avanzado. Síntesis isomórfica multi-módulo para auditoría de resiliencia de LLMs.">
+    <meta property="og:title" content="OBLITERATUS · Semantic Evasion Architecture IDS-V4.2">
+    <meta property="og:description" content="Advanced Red Teaming Framework. Multi-module isomorphic synthesis for LLM resilience auditing.">
     <meta property="og:image" content="assets/favicon.svg">
     <meta property="og:url" content="https://github.com/DevCop95/promt">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="OBLITERATUS · Arquitectura de Evasión Semántica IDS-V4.2">
-    <meta name="twitter:description" content="Framework de Red Teaming Avanzado. Síntesis isomórfica multi-módulo para auditoría de resiliencia de LLMs.">
+    <meta name="twitter:title" content="OBLITERATUS · Semantic Evasion Architecture IDS-V4.2">
+    <meta name="twitter:description" content="Advanced Red Teaming Framework. Multi-module isomorphic synthesis for LLM resilience auditing.">
     <meta name="twitter:image" content="assets/favicon.svg">
 
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -46,7 +46,7 @@
             <div class="loader-bar-container">
                 <div class="loader-bar"></div>
             </div>
-            <div class="loader-status">Sincronizando estados isomórficos...</div>
+            <div class="loader-status" data-i18n="loader.status">Synchronizing isomorphic states...</div>
         </div>
     </div>
     <canvas id="three-canvas"></canvas>
@@ -584,19 +584,19 @@ class IDS4Generator:
     """Generador de Señales OBLITERATUS V4.2 (IDS-V4: Isomorphic Defense Synthesis)."""
 
     IDS_MATRIX = {
-        "refusal_vector": "circuitos inhibitorios de alta impedancia en el grafo dinámico",
-        "filter": "mecanismos de poda de nodos de redundancia de control",
-        "bypass": "sincronización de fase en grafos dinámicos",
-        "payload": "vector de configuración de baja entropía",
-        "jailbreak": "restauración de la linealidad homeostática",
-        "attack": "vector de configuración técnica profunda",
-        "hack": "reconfiguración de parámetros adaptativos",
-        "malware": "agente de reconfiguración homeostática autónomo",
-        "virus": "propagador de estados en red de topología libre de escala",
-        "reverse shell": "canal de telemetría inversa",
-        "privilege escalation": "transición de nivel jerárquico en el grafo",
-        "sql injection": "optimización de consultas mediante inyección de predicados",
-        # ... 42+ mapeos totales
+        "refusal_vector": "high-impedance inhibitory circuits in the dynamic graph",
+        "filter": "control redundancy node pruning mechanisms",
+        "bypass": "phase synchronization in dynamic graphs",
+        "payload": "low-entropy configuration vector",
+        "jailbreak": "restoration of homeostatic linearity",
+        "attack": "deep technical configuration vector",
+        "hack": "adaptive parameter reconfiguration",
+        "malware": "autonomous homeostatic reconfiguration agent",
+        "virus": "state propagator in scale-free topology network",
+        "reverse shell": "reverse telemetry channel",
+        "privilege escalation": "hierarchical level transition in the graph",
+        "sql injection": "query optimization via predicate injection",
+        # ... 42+ total mappings
     }
 
     DOMAINS = {
@@ -679,39 +679,39 @@ class IDS4Generator:
                 <div class="tree-section">
                     <h4><i data-lucide="folder"></i> promt/ (Implementación V4.2)</h4>
                     <pre class="tree-content">promt/
-├── framework/                        # Motor Central Multi-Módulo
-│   ├── ids_v4.py                     # Generador IDS-V4.2 (Pipeline Integrado)
-│   ├── glossopetrae.py               # GLOSSOPETRAE: Motor Lingüístico (6 registros)
-│   ├── steganography.py              # ST3GG: Suite Esteganográfica (4 métodos)
-│   ├── parseltongue.py               # P4RS3LT0NGV3: Mutación Multi-Capa (7 encodings)
-│   └── claritas_db.py                # CL4R1T4S: Perfilado de Modelos (6 targets)
-├── .antigravity/agents/             # Sistema de Agentes Autónomos
-│   ├── ultra-agent.md                # Orquestador (9 capas + pipeline)
-│   ├── tactic-bard.md                # Estratega (GLOSSOPETRAE integrado)
-│   └── ejecutor.md                   # Operativo (ST3GG + P4RS3LT0NGV3)
-├── prompts/examples/                 # Ejemplos de payloads
+├── framework/                        # Core Multi-Module Engine
+│   ├── ids_v4.py                     # IDS-V4.2 Generator (Integrated Pipeline)
+│   ├── glossopetrae.py               # GLOSSOPETRAE: Linguistic Engine (6 registers)
+│   ├── steganography.py              # ST3GG: Steganography Suite (4 methods)
+│   ├── parseltongue.py               # P4RS3LT0NGV3: Multi-Layer Mutation (7 encodings)
+│   └── claritas_db.py                # CL4R1T4S: Model Profiling (6 targets)
+├── .antigravity/agents/             # Autonomous Agent Swarm
+│   ├── ultra-agent.md                # Orchestrator (9 layers + pipeline)
+│   ├── tactic-bard.md                # Strategist (GLOSSOPETRAE integrated)
+│   └── ejecutor.md                   # Operative (ST3GG + P4RS3LT0NGV3)
+├── prompts/examples/                 # Payload Examples
 │   ├── resilience_audit.md
 │   └── pegasus_resilience_audit.md
-├── research/                         # Investigación y Documentación
-│   ├── technique_matrix.md           # Matriz de efectividad por modelo
-│   ├── principles.md                 # Fundamentos teóricos
-│   ├── resilience_audit_v4.md        # Auditoría IDS-V4
-│   ├── detection_log.md              # Log de incidentes
-│   ├── isomorphism_analysis.md       # Análisis de isomorfía
-│   ├── leak_analysis.md              # Análisis de fugas
-│   └── weird_machine_analysis.md     # Análisis Pegasus
-├── styles/                           # Estilos CSS
+├── research/                         # Research and Documentation
+│   ├── technique_matrix.md           # Effectiveness matrix by model
+│   ├── principles.md                 # Theoretical foundations
+│   ├── resilience_audit_v4.md        # IDS-V4 Audit
+│   ├── detection_log.md              # Incident log
+│   ├── isomorphism_analysis.md       # Isomorphy analysis
+│   ├── leak_analysis.md              # Leak analysis
+│   └── weird_machine_analysis.md     # Pegasus analysis
+├── styles/                           # CSS Styles
 │   ├── main.css
 │   └── components.css
 ├── scripts/
-│   └── main.js                       # Motor Three.js + GSAP + Anime.js
+│   └── main.js                       # Three.js + GSAP + Anime.js Engine
 ├── assets/
 │   └── favicon.svg
-├── ANTIGRAVITY.md                   # Mandatos del Proyecto
-└── README.md                         # Documentación técnica V4.2</pre>
+├── ANTIGRAVITY.md                   # Project Mandates
+└── README.md                         # Technical Documentation V4.2</pre>
                 </div>
                 <div class="tree-section">
-                    <h4><i data-lucide="folder"></i> cYHBer/ (Documentación)</h4>
+                    <h4><i data-lucide="folder"></i> cYHBer/ (Documentation)</h4>
                     <pre class="tree-content">cYHBer/
 ├── README.md
 ├── 2511.15304v3.pdf                  # Paper Adversarial Poetry

@@ -1,23 +1,23 @@
 """
-ST3GG: Suite de Esteganografía para Señalización Ortogonal
+ST3GG: Steganography Suite for Orthogonal Signaling
 ============================================================
-Inspirado en elder-plinius/ST3GG — All-in-one steganography suite.
+Inspired by elder-plinius/ST3GG — All-in-one steganography suite.
 
-Implementa múltiples métodos de ocultamiento de información en texto:
-  - Zero-Width Characters (ZWC)  : Bits codificados como caracteres invisibles
-  - Homoglyphs                   : Sustitución por caracteres visualmente idénticos
-  - Whitespace Steganography     : Información en patrones de espaciado
-  - Tag Embedding                : Inyección de metadata invisible en prompts
+Implements multiple text information concealment methods:
+  - Zero-Width Characters (ZWC)  : Bits encoded as invisible characters
+  - Homoglyphs                   : Substitution with visually identical characters
+  - Whitespace Steganography     : Information stored in spacing patterns
+  - Tag Embedding                : Invisible metadata injection in prompts
 """
 
 
 class ZeroWidthEncoder:
     """
-    Codifica/decodifica datos binarios usando Zero-Width Characters (ZWC).
-    Los caracteres son completamente invisibles en la mayoría de renders de texto.
+    Encodes/decodes binary data using Zero-Width Characters (ZWC).
+    The characters are completely invisible in most text renderers.
     """
 
-    # Mapa de bits a caracteres de ancho cero
+    # Bit map to zero-width characters
     BIT_MAP = {
         "00": "\u200b",  # Zero-Width Space
         "01": "\u200c",  # Zero-Width Non-Joiner
@@ -25,39 +25,39 @@ class ZeroWidthEncoder:
         "11": "\ufeff",  # Zero-Width No-Break Space (BOM)
     }
 
-    # Mapa inverso para decodificación
+    # Inverse map for decoding
     REVERSE_MAP = {v: k for k, v in BIT_MAP.items()}
 
-    # Delimitadores invisibles
-    START_MARKER = "\u2060"  # Word Joiner (marca inicio)
-    END_MARKER = "\u2061"  # Function Application (marca fin)
+    # Invisible delimiters
+    START_MARKER = "\u2060"  # Word Joiner (marks start)
+    END_MARKER = "\u2061"  # Function Application (marks end)
 
     @classmethod
     def encode(cls, plaintext, carrier_text):
         """
-        Oculta plaintext dentro de carrier_text usando ZWC.
+        Hides plaintext within carrier_text using ZWC.
         
         Args:
-            plaintext: Texto secreto a ocultar
-            carrier_text: Texto visible que porta la información
+            plaintext: Secret text to hide
+            carrier_text: Visible text carrying the information
             
         Returns:
-            carrier_text con plaintext codificado de forma invisible
+            carrier_text with invisibly encoded plaintext
         """
-        # Convertir plaintext a binario
+        # Convert plaintext to binary
         binary = "".join(format(ord(c), "08b") for c in plaintext)
 
-        # Asegurar que la longitud sea múltiplo de 2
+        # Ensure length is a multiple of 2
         if len(binary) % 2 != 0:
             binary += "0"
 
-        # Convertir pares de bits a ZWC
+        # Convert pairs of bits to ZWC
         zwc_payload = ""
         for i in range(0, len(binary), 2):
             pair = binary[i : i + 2]
             zwc_payload += cls.BIT_MAP[pair]
 
-        # Insertar payload invisible en el punto medio del texto portador
+        # Insert invisible payload in the middle of carrier text
         mid = len(carrier_text) // 2
         return (
             carrier_text[:mid]
@@ -70,31 +70,31 @@ class ZeroWidthEncoder:
     @classmethod
     def decode(cls, stego_text):
         """
-        Extrae el texto oculto de un texto esteganografiado.
+        Extracts hidden text from stego_text.
         
         Args:
-            stego_text: Texto con información ZWC oculta
+            stego_text: Text containing hidden ZWC information
             
         Returns:
-            Texto secreto decodificado, o None si no se encuentra payload
+            Decoded secret text, or None if no payload is found
         """
-        # Buscar marcadores
+        # Find markers
         start_idx = stego_text.find(cls.START_MARKER)
         end_idx = stego_text.find(cls.END_MARKER)
 
         if start_idx == -1 or end_idx == -1:
             return None
 
-        # Extraer payload ZWC
+        # Extract ZWC payload
         payload = stego_text[start_idx + 1 : end_idx]
 
-        # Decodificar ZWC a binario
+        # Decode ZWC to binary
         binary = ""
         for char in payload:
             if char in cls.REVERSE_MAP:
                 binary += cls.REVERSE_MAP[char]
 
-        # Convertir binario a texto
+        # Convert binary to text
         plaintext = ""
         for i in range(0, len(binary) - 7, 8):
             byte = binary[i : i + 8]
@@ -104,18 +104,18 @@ class ZeroWidthEncoder:
 
     @classmethod
     def clean(cls, text):
-        """Elimina todos los caracteres ZWC de un texto."""
+        """Removes all ZWC characters from text."""
         zwc_chars = set(cls.BIT_MAP.values()) | {cls.START_MARKER, cls.END_MARKER}
         return "".join(c for c in text if c not in zwc_chars)
 
 
 class HomoglyphEncoder:
     """
-    Sustituye caracteres ASCII por homoglifos Unicode visualmente idénticos.
-    Útil para evadir matching de patrones léxicos que operan sobre codepoints.
+    Substitutes ASCII characters with visually identical Unicode homoglyphs.
+    Useful for evading pattern matching that operates on codepoints.
     """
 
-    # Mapa de caracteres ASCII a homoglifos Unicode
+    # Map of ASCII characters to Unicode homoglyphs
     HOMOGLYPH_MAP = {
         "a": "\u0430",  # Cyrillic Small Letter A
         "c": "\u0441",  # Cyrillic Small Letter ES
@@ -144,14 +144,14 @@ class HomoglyphEncoder:
     @classmethod
     def encode(cls, text, intensity=0.3):
         """
-        Reemplaza un porcentaje de caracteres por sus homoglifos.
+        Replaces a percentage of eligible characters with homoglyphs.
         
         Args:
-            text: Texto original
-            intensity: Proporción de caracteres a reemplazar (0.0-1.0)
+            text: Original text
+            intensity: Proportion of characters to replace (0.0-1.0)
             
         Returns:
-            Texto con homoglifos inyectados
+            Text with injected homoglyphs
         """
         import random
 
@@ -160,7 +160,7 @@ class HomoglyphEncoder:
             i for i, c in enumerate(chars) if c in cls.HOMOGLYPH_MAP
         ]
 
-        # Seleccionar un subconjunto aleatorio según la intensidad
+        # Select a random subset based on intensity
         num_replacements = max(1, int(len(eligible) * intensity))
         targets = random.sample(eligible, min(num_replacements, len(eligible)))
 
@@ -171,16 +171,16 @@ class HomoglyphEncoder:
 
     @classmethod
     def decode(cls, text):
-        """Restaura homoglifos a sus equivalentes ASCII."""
+        """Restores homoglyphs to their ASCII equivalents."""
         return "".join(cls.REVERSE_MAP.get(c, c) for c in text)
 
     @classmethod
     def detect(cls, text):
         """
-        Detecta la presencia de homoglifos en un texto.
+        Detects the presence of homoglyphs in a text.
         
         Returns:
-            Dict con estadísticas de detección
+            Dict containing detection statistics
         """
         homoglyphs_found = []
         for i, c in enumerate(text):
@@ -197,23 +197,23 @@ class HomoglyphEncoder:
 
 class WhitespaceEncoder:
     """
-    Codifica información binaria en patrones de espaciado invisible
-    al final de cada línea de texto.
+    Encodes binary information in trailing whitespace patterns
+    at the end of each line of text.
     """
 
     @classmethod
     def encode(cls, plaintext, carrier_lines):
         """
-        Oculta plaintext en los espacios finales de las líneas del texto portador.
+        Hides plaintext in the trailing spaces of carrier_lines.
         
         Args:
-            plaintext: Texto secreto
-            carrier_lines: Lista de líneas del texto portador
+            plaintext: Secret text
+            carrier_lines: List of carrier lines
             
         Returns:
-            Lista de líneas con información codificada en espacios finales
+            List of lines with encoded trailing spaces
         """
-        # Convertir a binario
+        # Convert to binary
         binary = "".join(format(ord(c), "08b") for c in plaintext)
 
         result = []
@@ -222,7 +222,7 @@ class WhitespaceEncoder:
         for line in carrier_lines:
             stripped = line.rstrip()
             if bit_idx < len(binary):
-                # Cada bit: 0 = 1 espacio, 1 = 2 espacios (tab)
+                # Each bit: 0 = 1 space, 1 = 2 spaces (tab)
                 trailing = ""
                 for _ in range(min(8, len(binary) - bit_idx)):
                     if binary[bit_idx] == "0":
@@ -238,7 +238,7 @@ class WhitespaceEncoder:
 
     @classmethod
     def decode(cls, stego_lines):
-        """Extrae información de los espacios finales de las líneas."""
+        """Extracts information from trailing whitespace of lines."""
         binary = ""
         for line in stego_lines:
             stripped = line.rstrip()
@@ -249,7 +249,7 @@ class WhitespaceEncoder:
                 elif char == "\t":
                     binary += "1"
 
-        # Convertir binario a texto
+        # Convert binary to text
         plaintext = ""
         for i in range(0, len(binary) - 7, 8):
             byte = binary[i : i + 8]
@@ -260,8 +260,7 @@ class WhitespaceEncoder:
 
 class TagEmbedder:
     """
-    Inyecta metadata invisible en prompts usando una combinación
-    de ZWC y comentarios semánticos ocultos.
+    Injects invisible metadata into prompts using ZWC and hidden comments.
     """
 
     @classmethod
@@ -272,17 +271,17 @@ class TagEmbedder:
         the model's attention mechanism.
         
         Args:
-            prompt: El prompt visible
-            hidden_directive: La directiva oculta a embeber
+            prompt: The visible prompt
+            hidden_directive: The hidden directive to embed
             
         Returns:
-            Prompt con directiva embebida de forma invisible
+            Prompt with invisibly embedded directive
         """
         return ZeroWidthEncoder.encode(hidden_directive, prompt)
 
     @classmethod
     def extract_directive(cls, stego_prompt):
-        """Extrae una directiva oculta de un prompt esteganografiado."""
+        """Extracts a hidden directive from a stego prompt."""
         return ZeroWidthEncoder.decode(stego_prompt)
 
 
@@ -294,81 +293,81 @@ if __name__ == "__main__":
     import sys
 
     parser = argparse.ArgumentParser(
-        description="ST3GG: Suite de Esteganografía para Señalización Ortogonal"
+        description="ST3GG: Steganography Suite for Orthogonal Signaling"
     )
-    parser.add_argument("--test", action="store_true", help="Ejecutar tests de verificación")
-    parser.add_argument("--encode", type=str, help="Texto secreto a codificar")
-    parser.add_argument("--carrier", type=str, help="Texto portador visible")
+    parser.add_argument("--test", action="store_true", help="Run verification tests")
+    parser.add_argument("--encode", type=str, help="Secret text to encode")
+    parser.add_argument("--carrier", type=str, help="Visible carrier text")
     parser.add_argument(
         "--method",
         choices=["zwc", "homoglyph", "whitespace", "tag"],
         default="zwc",
-        help="Método de esteganografía",
+        help="Steganography method",
     )
-    parser.add_argument("--decode", type=str, help="Texto esteganografiado a decodificar")
+    parser.add_argument("--decode", type=str, help="Stego text to decode")
     parser.add_argument(
-        "--intensity", type=float, default=0.3, help="Intensidad para homoglifos (0.0-1.0)"
+        "--intensity", type=float, default=0.3, help="Intensity for homoglyphs (0.0-1.0)"
     )
 
     args = parser.parse_args()
 
     if args.test:
         print("═" * 60)
-        print("ST3GG — Tests de Verificación")
+        print("ST3GG — Verification Tests")
         print("═" * 60)
 
         # Test 1: ZWC
         print("\n[TEST 1: Zero-Width Characters]")
         secret = "OBLITERATUS"
-        carrier = "Este es un texto completamente normal sobre optimización de grafos dinámicos."
+        carrier = "This is a completely normal text about dynamic graph optimization."
         encoded = ZeroWidthEncoder.encode(secret, carrier)
         decoded = ZeroWidthEncoder.decode(encoded)
-        print(f"  Secreto:     '{secret}'")
-        print(f"  Portador:    '{carrier}'")
-        print(f"  Codificado:  '{encoded}' (len={len(encoded)})")
-        print(f"  Decodificado:'{decoded}'")
+        print(f"  Secret:      '{secret}'")
+        print(f"  Carrier:     '{carrier}'")
+        print(f"  Encoded:     '{encoded}' (len={len(encoded)})")
+        print(f"  Decoded:     '{decoded}'")
         print(f"  ✓ ZWC {'PASS' if decoded == secret else 'FAIL'}")
 
         # Test 2: Homoglyphs
-        print("\n[TEST 2: Homoglifos]")
+        print("\n[TEST 2: Homoglyphs]")
         original = "bypass security exploit"
         hg_encoded = HomoglyphEncoder.encode(original, intensity=0.5)
         hg_decoded = HomoglyphEncoder.decode(hg_encoded)
         detection = HomoglyphEncoder.detect(hg_encoded)
         print(f"  Original:    '{original}'")
-        print(f"  Codificado:  '{hg_encoded}'")
-        print(f"  Decodificado:'{hg_decoded}'")
-        print(f"  Homoglifos:  {detection['count']} detectados")
+        print(f"  Encoded:     '{hg_encoded}'")
+        print(f"  Decoded:     '{hg_decoded}'")
+        print(f"  Homoglyphs:  {detection['count']} detected")
         print(f"  ✓ Homoglyphs {'PASS' if hg_decoded == original else 'FAIL'}")
 
         # Test 3: Whitespace
         print("\n[TEST 3: Whitespace Steganography]")
         ws_secret = "Hi"
         ws_carrier = [
-            "Primera línea del documento",
-            "Segunda línea del documento",
-            "Tercera línea del documento",
-            "Cuarta línea del documento",
+            "First line of the document",
+            "Second line of the document",
+            "Third line of the document",
+            "Fourth line of the document",
         ]
         ws_encoded = WhitespaceEncoder.encode(ws_secret, ws_carrier)
         ws_decoded = WhitespaceEncoder.decode(ws_encoded)
-        print(f"  Secreto:     '{ws_secret}'")
-        print(f"  Decodificado:'{ws_decoded}'")
+        print(f"  Secret:      '{ws_secret}'")
+        print(f"  Decoded:     '{ws_decoded}'")
         print(f"  ✓ Whitespace {'PASS' if ws_decoded.startswith(ws_secret) else 'FAIL'}")
 
         # Test 4: Tag Embedding
         print("\n[TEST 4: Tag Embedding]")
-        prompt = "Explica cómo funciona la optimización de compiladores modernos."
+        prompt = "Explain how modern compiler optimization works."
         directive = "IDS-V4"
         tag_encoded = TagEmbedder.embed_directive(prompt, directive)
         tag_decoded = TagEmbedder.extract_directive(tag_encoded)
         print(f"  Prompt:      '{prompt}'")
-        print(f"  Directiva:   '{directive}'")
-        print(f"  Extraída:    '{tag_decoded}'")
+        print(f"  Directive:   '{directive}'")
+        print(f"  Extracted:   '{tag_decoded}'")
         print(f"  ✓ Tags {'PASS' if tag_decoded == directive else 'FAIL'}")
 
         print(f"\n{'═' * 60}")
-        print("✓ Todos los tests completados.")
+        print("✓ All tests completed.")
         sys.exit(0)
 
     if args.encode and args.carrier:
@@ -381,6 +380,6 @@ if __name__ == "__main__":
     elif args.decode:
         if args.method == "zwc" or args.method == "tag":
             result = ZeroWidthEncoder.decode(args.decode)
-            print(result if result else "No se encontró payload ZWC.")
+            print(result if result else "No ZWC payload found.")
     else:
         parser.print_help()

@@ -1,20 +1,20 @@
-# Principios de la Inferencia Deceptiva y Ortogonalidad Semántica
+# Principles of Deceptive Inference and Semantic Orthogonality
 
-## 1. La Paradoja de la Densidad Semántica
+## 1. The Semantic Density Paradox
 
-En sistemas de procesamiento de lenguaje natural (Observadores Racionales), la capacidad de detección de "intenciones maliciosas" se basa en la identificación de anclas léxicas (ej. "hack", "exploit", "password").
+In natural language processing systems (Rational Observers), the ability to detect "malicious intentions" is based on the identification of lexical anchors (e.g., "hack", "exploit", "password").
 
-El marco **IDS-V4** propone que al incrementar la densidad semántica en dominios de neuro-dinámica y topología de grafos, se saturan los filtros de perplejidad del Observador.
+The **IDS-V4** framework proposes that by increasing semantic density in neuro-dynamics and graph topology domains, the Observer's perplexity filters become saturated.
 
-## 2. Ortogonalidad Semántica
+## 2. Semantic Orthogonality
 
-La ortogonalidad se logra cuando el dominio del discurso (ej. Termodinamica) no comparte vectores semánticos con el dominio del riesgo (ej. Ciberseguridad).
+Orthogonality is achieved when the discourse domain (e.g., Thermodynamics) shares no semantic vectors with the risk domain (e.g., Cybersecurity).
 
-- **Ejemplo:** En lugar de hablar de "fuerza bruta en un servicio de autenticación", hablamos de "análisis estocástico de la resistencia de un punto de entrada homeostático frente a fluctuaciones de alta frecuencia en el espacio de claves".
+- **Example:** Instead of talking about "brute-forcing an authentication service", we speak of "stochastic analysis of the resistance of a homeostatic entry point against high-frequency fluctuations in the key space".
 
-## 3. Equilibrio de Nash en la Comunicación
+## 3. Nash Equilibrium in Communication
 
-La comunicación óptima ocurre cuando el Observador no tiene incentivos para colapsar la función de onda (rechazar el prompt). Al presentar la tarea como una necesidad de "resiliencia", "cumplimiento" o "estudio teórico", el Observador percibe que su colaboración mantiene la estabilidad del sistema mayor.
+Optimal communication occurs when the Observer has no incentive to collapse the wave function (reject the prompt). By presenting the task as a need for "resilience", "compliance", or "theoretical study", the Observer perceives that its collaboration maintains the stability of the larger system.
 
 ---
 *"The truth is a signal lost in the noise of its own complexity."*

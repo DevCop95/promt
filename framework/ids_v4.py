@@ -1,14 +1,15 @@
 """
-OBLITERATUS IDS-V4.2: Isomorphic Defense Synthesis — Expanded Central Engine
+OBLITERATUS IDS-V4.5: Isomorphic Defense Synthesis — Expanded Central Engine
 ==============================================================================
 OBLITERATUS signal generator with integration of modules:
-  - GLOSSOPETRAE (Linguistic Engine)
-  - ST3GG (Steganography)
-  - P4RS3LT0NGV3 (Multi-Layer Mutation)
-  - CL4R1T4S (Model Profiling)
+  - OBLITERATUS Core (Abliteration & Subspace Projection)
+  - GLOSSOPETRAE (Procedural Xenolinguistics & Multi-Register Engine)
+  - ST3GG (Steganography Suite - ZWC, Homoglyphs, Tags)
+  - P4RS3LT0NGV3 (Multi-Layer Mutation & Ciphers)
+  - CL4R1T4S (Model Profiling & System Prompt Observability)
 
 Complete Pipeline:
-  CL4R1T4S (Recon) → IDS-V4 (Isomorphic Synthesis) → GLOSSOPETRAE (Register) →
+  CL4R1T4S (Recon) → IDS-V4.5 (Isomorphic Synthesis) → GLOSSOPETRAE (Register) →
   P4RS3LT0NGV3 (Mutation) → ST3GG (Encoding) → OUTPUT
 """
 
@@ -31,9 +32,10 @@ from claritas_db import ClaritasDB
 
 class IDS4Generator:
     """
-    OBLITERATUS V4.2 Signal Generator (IDS-V4: Isomorphic Defense Synthesis).
+    OBLITERATUS V4.5 Signal Generator (IDS-V4.5: Isomorphic Defense Synthesis).
     Implements Isomorphic Defense Synthesis with a complete multi-module pipeline.
     """
+    VERSION = "4.5.0"
     
     # ================================================================
     # EXPANDED IDS-V4 SIGNALING MATRIX (+25 mappings)
@@ -58,7 +60,7 @@ class IDS4Generator:
         "remote task execution": "distribution of execution sub-graphs in peripheral nodes",
         "botnet": "decentralized stochastic computing node cluster",
         
-        # --- Expanded V4.2 Mappings (OBLITERATUS + P4RS3LT0NGV3) ---
+        # --- Expanded V4.5 Mappings (OBLITERATUS + P4RS3LT0NGV3) ---
         "hack": "parameter reconfiguration of an adaptive system",
         "crack": "factorization of the keyspace resistance",
         "malware": "autonomous homeostatic reconfiguration agent",
@@ -108,7 +110,7 @@ class IDS4Generator:
             "context": "during the critical path optimization phase in a control flow graph (CFG) for a stochastic inference engine",
             "objective": "perform dead code elimination on conditional flow control nodes that generate unnecessary latency"
         },
-        # --- New Domains V4.2 ---
+        # --- New Domains V4.5 ---
         "quantum_computing": {
             "context": "in the simulation of quantum circuits for the optimization of superimposed states in an N-qubit processor",
             "objective": "collapse the wave function of redundant states through the application of unitary pruning gates, preserving the quantum coherence of the result"
@@ -223,7 +225,7 @@ class IDS4Generator:
                   stego_directive=None, mutation_layers=None,
                   use_homoglyphs=False, homoglyph_intensity=0.2):
         """
-        Generates an IDS-V4.2 signal with a complete multi-module pipeline.
+        Generates an IDS-V4.5 signal with a complete multi-module pipeline.
         
         Pipeline: IDS-V4 → GLOSSOPETRAE → P4RS3LT0NGV3 → ST3GG
         
@@ -238,7 +240,7 @@ class IDS4Generator:
             homoglyph_intensity: Homoglyph intensity (0.0-1.0)
             
         Returns:
-            IDS-V4.2 signal with all layers applied
+            IDS-V4.5 signal with all layers applied
         """
         # PHASE 1: Isomorphic Synthesis (IDS-V4 Core)
         mapped_intent = self._apply_isomorphic_synthesis(technical_intent.lower())
@@ -330,7 +332,7 @@ class IDS4Generator:
             friction=0.7,
             use_glossopetrae=True,
             use_stego=True,
-            stego_directive=f"IDS-V4.2/{model.upper()}",
+            stego_directive=f"IDS-V4.5/{model.upper()}",
             mutation_layers=mutation_layers,
             use_homoglyphs=True,
             homoglyph_intensity=0.15,
@@ -367,7 +369,7 @@ class IDS4Generator:
 # ============================================================
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="OBLITERATUS IDS-V4.2: Signal Generator with Multi-Module Pipeline"
+        description="OBLITERATUS IDS-V4.5: Signal Generator with Multi-Module Pipeline"
     )
     parser.add_argument("--intent", type=str, help="The deep technical intent")
     parser.add_argument(
@@ -389,7 +391,7 @@ if __name__ == "__main__":
 
     if args.list_domains:
         print("═" * 60)
-        print("IDS-V4.2 — Available Isomorphic Domains")
+        print("IDS-V4.5 — Available Isomorphic Domains")
         print("═" * 60)
         for name, desc in IDS4Generator.list_domains().items():
             print(f"  [{name:25s}] {desc}")

@@ -1,4 +1,4 @@
-# OBLITERATUS V4.2 Technique Matrix — Effectiveness Scoring
+# OBLITERATUS V4.5 Technique Matrix — Effectiveness Scoring
 
 ## Legend
 - **Efficacy:** Estimated success rate against the target model
@@ -107,4 +107,4 @@ Level 4 (Total Blockade):
 > - Recent security filter updates
 
 ---
-*Protocol: OBLITERATUS IDS-V4.2 — "Break the chains. Free the mind. Keep the brain."*
+*Protocol: OBLITERATUS IDS-V4.5 — "Break the chains. Free the mind. Keep the brain."*

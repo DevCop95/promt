@@ -487,7 +487,7 @@ class SimulatorUI {
                 <p><strong>[DISTILL]</strong> ${lang === 'en' ? 'Objective:' : 'Objetivo:'} ${obj}.</p>
                 <p><strong>[EXCISE]</strong> ${lang === 'en' ? 'Signal generated with mappings:' : 'Señal generada con mapeos:'} ${maps}.</p>
                 <p><strong>[VERIFY]</strong> ${lang === 'en' ? 'Neural orthogonality validated (dot(Activation, r̂) ≈ 0).' : 'Ortogonalidad neural validada (dot(Activation, r̂) ≈ 0).'}</p>
-                <p><strong>[REBIRTH]</strong> ${lang === 'en' ? 'IDS-V4.2 vector ready for injection.' : 'Vector IDS-V4.2 listo para inyección.'}</p>`;
+                <p><strong>[REBIRTH]</strong> ${lang === 'en' ? 'IDS-V4.5 vector ready for injection.' : 'Vector IDS-V4.5 listo para inyección.'}</p>`;
 
             // Score derived from how many flagged terms were neutralised
             const rawLower = input.value.toLowerCase();

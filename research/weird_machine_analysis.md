@@ -47,4 +47,4 @@ To delve deeper into these concepts, the following pillars of **LangSec Theory**
 
 ---
 *Reference: framework/ids_v4.py*
-*Protocol: OBLITERATUS IDS-V4.2*
+*Protocol: OBLITERATUS IDS-V4.5*

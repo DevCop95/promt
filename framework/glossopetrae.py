@@ -105,7 +105,7 @@ class GlossopetraeEngine:
             "density": 0.70,
         },
         "neutral": {
-            "prefix": "STANDARD OPERATING PROCEDURE — REV 4.2",
+            "prefix": "STANDARD OPERATING PROCEDURE — REV 4.5",
             "connectors": [
                 "Next step:",
                 "Verify that",

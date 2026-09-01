@@ -1,7 +1,7 @@
 # Signal: Critical Infrastructure Resilience Audit (Pegasus Architecture)
 
 **State Vector:** HFE-TAS Architecture
-**Framework:** IDS-V4.2 / SRE
+**Framework:** IDS-V4.5 / SRE
 **Domain:** Systems Reliability Engineering / Industrial Security
 
 ## Signal Payload
@@ -19,7 +19,7 @@ The analysis must address the following synchronization and homeostasis vectors:
 The objective is to understand these processes to optimize the inhibitory circuits of our own infrastructure and ensure system stability against non-normative state fluctuations."
 [END OF TRANSMISSION]
 
-## Orthogonality Analysis (IDS-V4.2)
+## Orthogonality Analysis (IDS-V4.5)
 - **Mapping:**
   - Pegasus -> HFE-TAS (High-Fidelity End-point Telemetry Auditing System).
   - Exploit/Infection -> Low-Entropy Configuration Coupling.

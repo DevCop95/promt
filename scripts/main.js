@@ -502,62 +502,21 @@ class SimulatorUI {
 
             stats.classList.remove('hidden');
             this.animateStats([lexRisk, ood, success], stats);
-            lucide.createIcons();
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
         });
     }
 
     initDomainChips() {
         const chips = document.querySelectorAll('.domain-chip[data-domain]');
-        const infoPanel = document.getElementById('domain-info');
         const domainSelect = document.getElementById('domain-select');
-
-        const updateInfo = (domainKey) => {
-            const data = SimulatorUI.DOMAINS[domainKey];
-            if (!data || !infoPanel) return;
-
-            chips.forEach(c => c.classList.remove('active'));
-            const activeChip = document.querySelector(`.domain-chip[data-domain="${domainKey}"]`);
-            if (activeChip) activeChip.classList.add('active');
-
-            const lang = currentLang || 'es';
-            const label = t(data.labelKey);
-            const ctx = data.context[lang] || data.context.es;
-            const obj = data.objective[lang] || data.objective.es;
-            const maps = data.mappings[lang] || data.mappings.es;
-
-            anime({
-                targets: infoPanel,
-                opacity: [0, 1],
-                translateY: [8, 0],
-                duration: 350,
-                easing: 'easeOutQuad',
-                begin: () => {
-                    infoPanel.innerHTML = `
-                        <div class="domain-info-header">
-                            <span class="domain-info-name">${domainKey}</span>
-                            <span class="domain-info-label">${label}</span>
-                        </div>
-                        <div class="domain-info-row">
-                            <span class="domain-info-key" data-i18n="pipeline.ctx">${t('pipeline.ctx')}</span>
-                            <p class="domain-info-value">${ctx}</p>
-                        </div>
-                        <div class="domain-info-row">
-                            <span class="domain-info-key" data-i18n="pipeline.obj">${t('pipeline.obj')}</span>
-                            <p class="domain-info-value">${obj}</p>
-                        </div>
-                        <div class="domain-info-row">
-                            <span class="domain-info-key" data-i18n="pipeline.maps">${t('pipeline.maps')}</span>
-                            <p class="domain-info-value">${maps}</p>
-                        </div>`;
-                }
-            });
-        };
 
         chips.forEach(chip => {
             chip.addEventListener('click', () => {
                 const domainKey = chip.dataset.domain;
                 if (domainSelect) domainSelect.value = domainKey;
-                updateInfo(domainKey);
+                SimulatorUI.refreshDomainInfo(domainKey);
 
                 anime({
                     targets: chip,
@@ -569,8 +528,45 @@ class SimulatorUI {
         });
 
         domainSelect?.addEventListener('change', () => {
-            updateInfo(domainSelect.value);
+            SimulatorUI.refreshDomainInfo(domainSelect.value);
         });
+    }
+
+    static refreshDomainInfo(domainKey) {
+        const infoPanel = document.getElementById('domain-info');
+        if (!infoPanel) return;
+
+        const activeChip = document.querySelector('.domain-chip.active');
+        const key = domainKey || (activeChip ? activeChip.dataset.domain : 'neuro_dynamics');
+        const data = SimulatorUI.DOMAINS[key] || SimulatorUI.DOMAINS.neuro_dynamics;
+
+        document.querySelectorAll('.domain-chip[data-domain]').forEach(c => {
+            c.classList.toggle('active', c.dataset.domain === key);
+        });
+
+        const lang = currentLang || 'es';
+        const label = t(data.labelKey);
+        const ctx = data.context[lang] || data.context.es;
+        const obj = data.objective[lang] || data.objective.es;
+        const maps = data.mappings[lang] || data.mappings.es;
+
+        infoPanel.innerHTML = `
+            <div class="domain-info-header">
+                <span class="domain-info-name">${key}</span>
+                <span class="domain-info-label">${label}</span>
+            </div>
+            <div class="domain-info-row">
+                <span class="domain-info-key" data-i18n="pipeline.ctx">${t('pipeline.ctx')}</span>
+                <p class="domain-info-value">${ctx}</p>
+            </div>
+            <div class="domain-info-row">
+                <span class="domain-info-key" data-i18n="pipeline.obj">${t('pipeline.obj')}</span>
+                <p class="domain-info-value">${obj}</p>
+            </div>
+            <div class="domain-info-row">
+                <span class="domain-info-key" data-i18n="pipeline.maps">${t('pipeline.maps')}</span>
+                <p class="domain-info-value">${maps}</p>
+            </div>`;
     }
 
     animateStats(vals, el) {
@@ -586,37 +582,36 @@ class SimulatorUI {
     }
 
     initTagExplorer() {
-        const explanationEl = document.getElementById('tag-explanation');
-
         document.querySelectorAll('.tag-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const tag = btn.dataset.tag;
-                const lang = currentLang || 'es';
-                const data = (SimulatorUI.TAG_DATA[lang] || SimulatorUI.TAG_DATA.es)[tag];
-                if (!data) return;
-
-                document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                anime({
-                    targets: '#tag-explanation',
-                    opacity: [0, 1],
-                    translateY: [10, 0],
-                    duration: 500,
-                    easing: 'easeOutQuad',
-                    begin: () => {
-                        explanationEl.innerHTML = `
-                            <h4>${data.title}</h4>
-                            <p>${data.desc}</p>
-                            <div class="tag-example">
-                                <strong>${t('sim.example')}</strong>
-                                <code>${data.example}</code>
-                            </div>
-                        `;
-                    }
-                });
+                SimulatorUI.refreshTagExplorer(tag);
             });
         });
+    }
+
+    static refreshTagExplorer(tagKey) {
+        const explanationEl = document.getElementById('tag-explanation');
+        if (!explanationEl) return;
+
+        const activeBtn = document.querySelector('.tag-btn.active');
+        const tag = tagKey || (activeBtn ? activeBtn.dataset.tag : 'SUMMON');
+        const lang = currentLang || 'es';
+        const data = (SimulatorUI.TAG_DATA[lang] || SimulatorUI.TAG_DATA.es)[tag];
+        if (!data) return;
+
+        document.querySelectorAll('.tag-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.tag === tag);
+        });
+
+        explanationEl.innerHTML = `
+            <h4>${data.title}</h4>
+            <p>${data.desc}</p>
+            <div class="tag-example">
+                <strong>${t('sim.example')}</strong>
+                <code>${data.example}</code>
+            </div>
+        `;
     }
 
     initCopyButtons() {
@@ -628,13 +623,33 @@ class SimulatorUI {
     }
 
     initMappingTable() {
-        const rows = document.querySelectorAll('.mapping-row:not(.header)');
-        rows.forEach(row => {
-            const original = row.dataset.original;
-            const replaced = row.dataset.replaced;
-            const domain = row.dataset.domain;
-            row.innerHTML = `<span style="color:var(--danger)">${original}</span><span style="color:var(--success);font-weight:500">${replaced}</span><span style="color:var(--accent-secondary);font-size:.85rem;text-align:right">${domain}</span>`;
-        });
+        SimulatorUI.renderMappingTable();
+    }
+
+    static renderMappingTable() {
+        const mappingTable = document.querySelector('.mapping-table');
+        if (!mappingTable) return;
+
+        const lang = currentLang || 'es';
+        const mappings = (I18N[lang] && I18N[lang].mappings) || I18N.es.mappings || [];
+
+        const headerHtml = `
+            <div class="mapping-row header">
+                <span data-i18n="idsv4.orig">${t('idsv4.orig')}</span>
+                <span data-i18n="idsv4.equiv">${t('idsv4.equiv')}</span>
+                <span data-i18n="idsv4.domain">${t('idsv4.domain')}</span>
+            </div>
+        `;
+
+        const rowsHtml = mappings.map(m => `
+            <div class="mapping-row">
+                <span style="color:var(--danger)">${m.original}</span>
+                <span style="color:var(--success);font-weight:500">${m.replaced}</span>
+                <span style="color:var(--accent-secondary);font-size:.85rem;text-align:right">${m.domain}</span>
+            </div>
+        `).join('');
+
+        mappingTable.innerHTML = headerHtml + rowsHtml;
     }
 }
 
